@@ -1,0 +1,93 @@
+%%{init: {'theme':'default', 'themeVariables': { 'background': '#ffffff'}}}%%
+
+classDiagram
+direction TB
+
+%% =====================
+%% ORCHESTRATION LAYER
+%% =====================
+class MainEntry {
+    +main() : asyncio
+}
+
+class StateRegistry {
+    +supervised_flagged : list
+    +anomaly_flagged : list
+    +agent_states : dict
+    +update_status(agent, status)
+}
+
+MainEntry --> StateRegistry : "Resets & Monitors"
+
+%% =====================
+%% SPRINT 1: DATA PREP TEAM
+%% =====================
+class DataPrepTeam {
+    <<SelectorGroupChat>>
+}
+
+class EDA_Analyst {
+    +generate_plots()
+}
+
+class Data_Engineer {
+    +scale_features()
+    +apply_smote()
+}
+
+class Data_Quality_Lead {
+    +verify_balance() : "DATA_VERIFIED"
+}
+
+MainEntry --> DataPrepTeam
+DataPrepTeam o-- EDA_Analyst
+DataPrepTeam o-- Data_Engineer
+DataPrepTeam o-- Data_Quality_Lead
+
+%% =====================
+%% SPRINT 2: MODELLING TEAM
+%% =====================
+class ModelingTeam {
+    <<SelectorGroupChat>>
+}
+
+class Supervised_Agent {
+    +train_on_labels() : "Known Fraud"
+}
+
+class Anomaly_Agent {
+    +detect_outliers() : "Isolation Forest"
+}
+
+class Consensus_Agent {
+    +run_consensus()
+    +calculate_accuracy() : "via Python Tool"
+}
+
+class Modeling_Critic {
+    +review_logs()
+    +provide_verdict() : "L5 Signoff"
+}
+
+MainEntry --> ModelingTeam
+ModelingTeam o-- Supervised_Agent
+ModelingTeam o-- Anomaly_Agent
+ModelingTeam o-- Consensus_Agent
+ModelingTeam o-- Modeling_Critic
+
+%% =====================
+%% INFRASTRUCTURE & TOOLS
+%% =====================
+class Mistral_Client {
+    <<OpenAIChatCompletionClient>>
+}
+
+class InternalTools {
+    +prepare_fraud_data()
+    +calculate_accuracy(path)
+}
+
+DataPrepTeam ..> InternalTools : "Source Data"
+Consensus_Agent ..> InternalTools : "Accuracy Check"
+DataPrepTeam --> Mistral_Client
+ModelingTeam --> Mistral_Client

@@ -1,0 +1,33 @@
+[project]
+name = "agentic-fraud-detector"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "autogen-agentchat",
+    "autogen-core",
+    "autogen-ext",
+    "pandas",            # Added for DataHandler and Pipeline loops
+    "numpy",             # Added for RMS math in LogicGatekeeper
+    "python_dotenv",
+    "tiktoken",
+    "ollama",
+    "openai",
+    "mistralai",
+    "json-schema-to-pydantic",
+    "langchain-community",
+    "streamlit",
+    "scikit-learn",
+    "seaborn",
+    "matplotlib",
+    "autogen-ext[mistral]",
+    "torch",
+    "imbalanced-learn",
+    "langchain",
+    "langchain-openai",
+    "chroma",
+    "chromadb",
+    "tabulate"
+]
+

@@ -1,0 +1,34 @@
+%%{init: {'theme':'default', 'themeVariables': { 'background': '#ffffff'}}}%%
+
+graph TD
+    %% Data Layer
+    A[Raw Transaction Data] --> B[Data Loading]
+
+    %% Preprocessing Block
+    subgraph Preprocessing [Data Preparation & Quality]
+        B --> C[Feature Scaling]
+        C --> D[SMOTE Over-Sampling]
+        D --> E[EDA & Visualization]
+    end
+
+    %% Modeling Block
+    subgraph Modeling [Hybrid Intelligent Modeling]
+        E --> F1[Supervised Learning Agent]
+        E --> F2[Anomaly Detection Agent]
+    end
+
+    %% Consensus Block
+    subgraph Evaluation [Ensemble & Consensus]
+        F1 --> G[Consensus Engine]
+        F2 --> G
+        G --> H[Performance Critic]
+    end
+
+    %% Final Output
+    H --> I[Consolidated Final Report]
+    I --> J[SHA-256 Security Lock]
+
+    %% Styling
+    style Preprocessing fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style Modeling fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    style Evaluation fill:#fff3e0,stroke:#ef6c00,stroke-width:2px

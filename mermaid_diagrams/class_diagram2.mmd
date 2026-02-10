@@ -1,0 +1,94 @@
+%%{init: {'theme':'default', 'themeVariables': { 'background': '#ffffff'}}}%%
+
+classDiagram
+direction TB
+
+%% =====================
+%% ORCHESTRATION & STATE
+%% =====================
+class FraudPipelineOrchestrator {
+    +main() : asyncio
+    +run_sprint_1_prep()
+    +run_sprint_2_modeling()
+}
+
+class PipelineState {
+    +balanced_data_path : String
+    +supervised_results : list
+    +anomaly_results : list
+    +is_verified : Boolean
+}
+
+FraudPipelineOrchestrator --> PipelineState : "Tracks Progress"
+
+%% =====================
+%% DATA PREPROCESSING BLOCK
+%% =====================
+class DataPreparationModule {
+    <<Functional Block>>
+    +load_raw_data()
+    +feature_scaling()
+    +apply_smote_balancing()
+}
+
+class VisualizationEngine {
+    +generate_eda_plots()
+    +validate_class_distribution()
+}
+
+FraudPipelineOrchestrator --> DataPreparationModule
+DataPreparationModule --> VisualizationEngine : "Triggers Stats"
+
+%% =====================
+%% HYBRID MODELING BLOCK
+%% =====================
+class HybridModelingEngine {
+    <<Functional Block>>
+}
+
+class SupervisedLearning {
+    +train_xgboost_rnn()
+    +flag_known_patterns()
+}
+
+class AnomalyDetection {
+    +run_isolation_forest()
+    +identify_outliers()
+}
+
+FraudPipelineOrchestrator --> HybridModelingEngine
+HybridModelingEngine o-- SupervisedLearning
+HybridModelingEngine o-- AnomalyDetection
+
+%% =====================
+%% EVALUATION & AUDIT BLOCK
+%% =====================
+class ConsensusAuditModule {
+    <<Functional Block>>
+    +intersect_results()
+    +calculate_precision_recall()
+}
+
+class SecuritySignoff {
+    +generate_sha256_hash()
+    +lock_immutable_report()
+}
+
+FraudPipelineOrchestrator --> ConsensusAuditModule
+ConsensusAuditModule --> SecuritySignoff : "Final Verification"
+
+%% =====================
+%% TOOLS & INFRASTRUCTURE
+%% =====================
+class PythonInternalTools {
+    +prepare_fraud_data.py
+    +calculate_accuracy.py
+}
+
+class LLM_Inference_Client {
+    <<Mistral-Medium-Latest>>
+}
+
+DataPreparationModule ..> PythonInternalTools : "I/O Ops"
+ConsensusAuditModule ..> PythonInternalTools : "Metric Ops"
+HybridModelingEngine --> LLM_Inference_Client : "Reasoning Provider"
